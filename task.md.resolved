@@ -1,0 +1,76 @@
+# Freelance Conversion OS Backend Implementation
+
+## 1. Setup & Boilerplate
+- [x] Create folder structure
+- [x] Create [requirements.txt](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/requirements.txt)
+- [x] Setup [app/core/config.py](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/core/config.py) and [app/core/database.py](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/core/database.py)
+- [x] Create [app/main.py](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/main.py)
+
+## 2. Models & Schemas
+- [x] Create SQLAlchemy base model
+- [x] Create [Assessment](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/models/assessment.py#6-16) and [AssessmentAnswer](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/models/assessment.py#17-27) models
+- [x] Create Pydantic schemas for request and response
+
+## 3. Business Logic (Services)
+- [x] Implement [calculate_score](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/services/assessment.py#24-43) supporting 15 answers with weights
+- [x] Implement [determine_risk_level](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/services/assessment.py#44-52)
+- [x] Implement [generate_improvement_suggestions](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/services/assessment.py#53-67)
+- [x] Create [AssessmentService](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/services/assessment.py#23-110) wrapping these functions and DB interactions
+
+## 4. API Routes
+- [x] Create POST `/assessment/public` endpoint
+- [x] Register router in [main.py](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/main.py)
+
+## 5. Authentication Setup & Models
+- [x] Add `passlib`, `bcrypt`, `python-jose`, `python-multipart` to requirements
+- [x] Create [User](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/models/user.py#5-13) SQLAlchemy model
+- [x] Create [UserCreate](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/schemas/user.py#6-8), [UserResponse](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/schemas/user.py#9-15), [Token](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/schemas/token.py#3-7) Pydantic schemas
+
+## 6. Authentication Core Services
+- [x] Implement [get_password_hash](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/core/security.py#13-15) and [verify_password](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/core/security.py#10-12) in [app/core/security.py](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/core/security.py)
+- [x] Implement [create_access_token](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/core/security.py#16-25) and [create_refresh_token](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/core/security.py#26-35) in [app/core/security.py](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/core/security.py)
+- [x] Create [get_current_user](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/api/deps.py#18-46) dependency in [app/api/deps.py](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/api/deps.py)
+
+## 7. Authentication Routes
+- [x] Implement POST `/auth/register` endpoint
+- [x] Implement POST `/auth/login` endpoint
+- [x] Implement POST `/auth/refresh` endpoint
+- [x] Implement GET `/users/me` endpoint (using `Depends(get_current_user)`)
+- [x] Register routers in [app/main.py](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/main.py)
+
+## 8. Stripe Subscription Billing Setup
+- [x] Add [stripe](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/api/routes/billing.py#33-56) to [requirements.txt](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/requirements.txt)
+- [x] Create [Subscription](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/models/subscription.py#6-23) SQLAlchemy model (user_id, stripe_customer_id, stripe_subscription_id, status, plan_id, current_period_end)
+- [x] Create Pydantic schemas for billing scenarios
+
+## 9. Billing Dependencies & Services
+- [x] Create [get_active_subscription](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/api/deps.py#47-66) dependency in [app/api/deps.py](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/api/deps.py)
+- [x] Create [BillingService](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/services/billing.py#14-149) for wrapping Stripe API calls
+- [x] Implement checkout session creation logic
+- [x] Implement webhook signature validation and database sync logic
+
+## 10. Billing Routes
+- [x] Implement POST `/billing/create-checkout-session` endpoint
+- [x] Implement POST `/billing/webhook` endpoint
+- [x] Implement protected GET `/reports/full/{assessment_id}` endpoint relying on [get_active_subscription](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/api/deps.py#47-66)
+- [x] Register new routers in [app/main.py](file:///d:/NextJSProjects/Freelance-Conversion-OS/backend/app/main.py)
+
+## 11. Frontend Setup
+- [x] Initialize Next.js project (`npx create-next-app`)
+- [x] Configure Tailwind CSS and global design system
+- [x] Create base API fetch utility pointing to FastAPI backend
+
+## 12. Frontend Authentication
+- [x] Implement Server Actions to handle JWT securely via `httpOnly` cookies
+- [x] Create `/login` and `/register` pages
+- [x] Add Next.js [middleware.ts](file:///d:/NextJSProjects/Freelance-Conversion-OS/frontend/src/middleware.ts) to protect `/dashboard` routes
+
+## 13. Frontend Application Flows
+- [x] Build high-converting Landing Page (`/`) (Polishing)
+- [x] Build Assessment Questionnaire Page (15 questions) (Polishing)
+- [x] Build Assessment Results Page
+
+## 14. Frontend Dashboard & Billing
+- [x] Build Dashboard with free vs. paid UI states
+- [x] Integrate Stripe "Upgrade" button calling checkout session endpoint
+- [x] Display full report data for paid users
